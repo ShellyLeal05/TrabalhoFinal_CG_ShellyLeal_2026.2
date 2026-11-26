@@ -64,7 +64,6 @@ O projeto usa GDScript e o renderizador GL Compatibility. Não é necessário in
 
 - [Relatório final (PDF)](documentacao/Relatorio_Final.pdf)
 - [Apresentação (PDF)](documentacao/Apresentacao.pdf)
-- [Apresentação editável (PowerPoint)](documentacao/Apresentacao.pptx)
 
 ## Estrutura
 
