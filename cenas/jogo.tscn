@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dth10u1cmn1vg"]
+
+[ext_resource type="Script" uid="uid://mph2gkssgq22" path="res://scripts/jogo.gd" id="1"]
+[ext_resource type="PackedScene" path="res://cenas/cenario.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://cenas/itens.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://cenas/pedras.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://cenas/cobras.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://cenas/armadilhas.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://e3noe7kitvmi" path="res://cenas/personagem.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://cenas/interface.tscn" id="8"]
+[ext_resource type="Script" uid="uid://daxmdx7nb2qqf" path="res://scripts/orbe_bezier.gd" id="8_105i5"]
+[ext_resource type="Script" uid="uid://c5kit6wkd12os" path="res://scripts/mecanismos_fase_2.gd" id="9_8tqj5"]
+[ext_resource type="AudioStream" uid="uid://dc7lgwy5jyo2l" path="res://assets/audio/bau_trecho_gravacao.ogg" id="9_s5cfb"]
+[ext_resource type="AudioStream" uid="uid://uva34vm8dsyu" path="res://assets/audio/vitoria_trecho_gravacao.ogg" id="10_kfigh"]
+[ext_resource type="Script" uid="uid://b15lyr1eldg50" path="res://scripts/sombrad_do_templo.gd" id="10_lcfgm"]
+[ext_resource type="Script" uid="uid://isuaij1tufh5" path="res://scripts/audios_efeitos.gd" id="11_c8qsu"]
+[ext_resource type="AudioStream" uid="uid://7egfgwvbvcib" path="res://assets/audio/inicio_fase_trecho_gravacao.ogg" id="11_kfigh"]
+[ext_resource type="Script" uid="uid://shhtk3cawepx" path="res://scripts/demonstracao_recorte.gd" id="12_mikth"]
+
+[node name="Jogo" type="Node2D" unique_id=441723595]
+script = ExtResource("1")
+
+[node name="Mundo" type="Node2D" parent="." unique_id=942109087]
+
+[node name="Cenario" parent="Mundo" unique_id=2006052067 instance=ExtResource("2")]
+
+[node name="Itens" parent="Mundo" unique_id=1759347506 instance=ExtResource("3")]
+
+[node name="Armadilhas" parent="Mundo" unique_id=442292204 instance=ExtResource("6")]
+
+[node name="Pedras" parent="Mundo" unique_id=328931280 instance=ExtResource("4")]
+
+[node name="Cobras" parent="Mundo" unique_id=1995798063 instance=ExtResource("5")]
+
+[node name="Jogadora" parent="Mundo" unique_id=1601523922 instance=ExtResource("7")]
+
+[node name="OrbeBezier" type="Node2D" parent="Mundo" unique_id=461911534]
+script = ExtResource("8_105i5")
+
+[node name="MecanismosFase2" type="Node2D" parent="Mundo" unique_id=1177714318]
+script = ExtResource("9_8tqj5")
+
+[node name="SombradDoTemplo" type="Node2D" parent="Mundo" unique_id=909244017]
+script = ExtResource("10_lcfgm")
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=968494813]
+
+[node name="HUD" parent="Interface" unique_id=1161587961 instance=ExtResource("8")]
+
+[node name="DemonstracaoRecorte" type="Control" parent="Interface" unique_id=2054855572]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_mikth")
+
+[node name="Audio" type="Node" parent="." unique_id=2021330289]
+script = ExtResource("11_c8qsu")
+
+[node name="Bau" type="AudioStreamPlayer" parent="Audio" unique_id=1682070560]
+stream = ExtResource("9_s5cfb")
+volume_db = -5.0
+
+[node name="Vitoria" type="AudioStreamPlayer" parent="Audio" unique_id=1452639063]
+stream = ExtResource("10_kfigh")
+volume_db = -5.0
+
+[node name="Inicio" type="AudioStreamPlayer" parent="Audio" unique_id=1219096384]
+stream = ExtResource("11_kfigh")
+volume_db = -5.0
+autoplay = true
+
+[node name="Cristal" type="AudioStreamPlayer" parent="Audio" unique_id=1625762064]
+
+[node name="Pedra" type="AudioStreamPlayer" parent="Audio" unique_id=496848769]

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://e3noe7kitvmi"]
+
+[ext_resource type="Script" uid="uid://b6x3nhl84nybp" path="res://scripts/personagem.gd" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_roqey"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_roqey"]
+gradient = SubResource("Gradient_roqey")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Jogadora" type="Node2D" unique_id=1579136084]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=749030220]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1980976717]
+zoom = Vector2(1.8, 1.8)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1397691711]
+color = Color(1, 0.85, 0.65, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_roqey")
+texture_scale = 1.7
